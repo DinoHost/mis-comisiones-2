@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DinoHost Commissions</title>
+    <style>
+        :root {
+            --primary: linear-gradient(135deg, #6c5ce7, #a29bfe);
+            --bg: #f8f9fa;
+            --text: #2d3436;
+        }
+        body { font-family: 'Segoe UI', sans-serif; background: var(--bg); margin: 0; display: flex; justify-content: center; padding: 20px; }
+        .phone { width: 350px; background: white; border-radius: 40px; border: 8px solid #1e272e; height: 650px; position: relative; overflow: hidden; box-shadow: 0 20px 50px rgba(0,0,0,0.2); }
+        .screen { padding: 20px; display: none; height: 100%; box-sizing: border-box; overflow-y: auto; }
+        .active { display: block; animation: fade 0.3s; }
+        @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+        .img-box { width: 100%; height: 200px; background: #eee; border-radius: 20px; overflow: hidden; margin-bottom: 15px; border: 1px solid #ddd; }
+        .img-box img { width: 100%; height: 100%; object-fit: cover; }
+        h1 { font-size: 1.5rem; color: #6c5ce7; margin: 10px 0; }
+        .price { background: var(--primary); color: white; padding: 5px 15px; border-radius: 20px; display: inline-block; font-weight: bold; margin-bottom: 10px; }
+        /* Casilla de contacto estilo Google AI */
+        .contact-card { background: #f1f3f4; border: 1px solid #dadce0; border-radius: 15px; padding: 15px; display: flex; flex-direction: column; gap: 10px; }
+        .btn { padding: 12px; border-radius: 10px; text-decoration: none; color: white; text-align: center; font-weight: bold; font-size: 0.9rem; transition: 0.2s; }
+        .wa { background: #25D366; }
+        .ds { background: #5865F2; }
+        .btn:hover { opacity: 0.9; transform: scale(0.98); }
+        .nav { position: absolute; bottom: 0; width: 100%; height: 60px; background: white; border-top: 1px solid #eee; display: flex; justify-content: space-around; align-items: center; }
+        .dot { width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; color: #ccc; font-weight: bold; transition: 0.3s; }
+        .dot.active { background: var(--primary); color: white; }
+    </style>
+</head>
+<body>
+    <div class="phone">
+        <section id="t1" class="screen active">
+            <div class="img-box"><img src="img/avatar.png" alt="Inicio"></div>
+            <h1>Comisiones</h1>
+            <p style="color:#636e72">¡Hola! Aquí tienes la información de mis comisiones. Contáctame aquí:</p>
+            <div class="contact-card">
+                <a href="https://wa.me/524771286052" class="btn wa">Enviar WhatsApp</a>
+                <a href="https://discord.com/users/dakilite" class="btn ds">Agregar a Discord</a>
+            </div>
+        </section>
+        <section id="t2" class="screen">
+            <div class="img-box"><img src="img/doodle.png" alt="Doodle"></div>
+            <div class="price">$100 MXN</div>
+            <h1>Doodle Page</h1>
+            <p style="color:#636e72">Dibujo sin render ni color. Incluye de 3 a 5 poses diferentes.</p>
+        </section>
+        <section id="t3" class="screen">
+            <div class="img-box"><img src="img/render.png" alt="Render"></div>
+            <div class="price">$150 MXN</div>
+            <h1>Rendered Icons</h1>
+            <p style="color:#636e72">Render full color con fondo sencillo para tu personaje.</p>
+        </section>
+        <nav class="nav">
+            <div class="dot active" onclick="tab(1)">1</div>
+            <div class="dot" onclick="tab(2)">2</div>
+            <div class="dot" onclick="tab(3)">3</div>
+        </nav>
+    </div>
+    <script>
+        function tab(n){
+            document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+            document.querySelectorAll('.dot').forEach(d=>d.classList.remove('active'));
+            document.getElementById('t'+n).classList.add('active');
+            document.querySelectorAll('.dot')[n-1].classList.add('active');
+        }
+    </script>
+</body>
+</html>
